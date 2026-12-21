@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaction Time Test - How Fast Are Your Reflexes?</title>
+  <meta name="description" content="Test your gaming reaction speed in milliseconds (ms). Free mobile and PC reflex test.">
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #fff; text-align: center; margin: 0; padding: 20px; user-select: none; }
+    .nav { margin-bottom: 15px; }
+    .nav a { color: #00e676; text-decoration: none; font-weight: bold; font-size: 14px; }
+    #pad { max-width: 500px; height: 300px; margin: 20px auto; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; padding: 20px; box-sizing: border-box; transition: background 0.1s; }
+    .idle { background: #1e88e5; }
+    .wait { background: #e53935; }
+    .go { background: #00e676; color: #000; }
+    h1 { font-size: 26px; margin: 0 0 10px; }
+    p { font-size: 16px; margin: 5px 0; }
+    #best { margin-top: 15px; font-size: 18px; color: #00e676; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="index.html">← Back to Gamertag Generator</a>
+  </div>
+
+  <div id="pad" class="idle" onclick="handleTap()">
+    <h1 id="title">Reaction Time Test</h1>
+    <p id="sub">Tap anywhere in this box to start. When it turns GREEN, tap as fast as you can!</p>
+  </div>
+
+  <div id="best">Best Score: -- ms</div>
+
+  <!-- PASTE YOUR ADSTERRA SCRIPT HERE -->
+
+  <script>
+    let state = "idle";
+    let startTime = 0;
+    let timer = null;
+    let bestScore = Infinity;
+
+    const pad = document.getElementById("pad");
+    const title = document.getElementById("title");
+    const sub = document.getElementById("sub");
+    const bestEl = document.getElementById("best");
+
+    function handleTap() {
+      if (state === "idle" || state === "result") {
+        state = "wait";
+        pad.className = "wait";
+        title.innerText = "Wait for Green...";
+        sub.innerText = "Do not tap yet!";
+        const delay = Math.floor(Math.random() * 3000) + 1500;
+        timer = setTimeout(() => {
+          state = "go";
+          pad.className = "go";
+          title.innerText = "TAP NOW!";
+          sub.innerText = "";
+          startTime = Date.now();
+        }, delay);
+      } else if (state === "wait") {
+        clearTimeout(timer);
+        state = "result";
+        pad.className = "idle";
+        title.innerText = "Too Soon!";
+        sub.innerText = "Tap to try again.";
+      } else if (state === "go") {
+        const score = Date.now() - startTime;
+        state = "result";
+        pad.className = "idle";
+        title.innerText = score + " ms";
+        sub.innerText = score < 200 ? "Pro Gamer Reflexes! Tap to play again." : "Tap to beat your score!";
+        if (score < bestScore) {
+          bestScore = score;
+          bestEl.innerText = "Best Score: " + bestScore + " ms";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
