@@ -1,37 +1,228 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reaction Time Test - How Fast Are Your Reflexes?</title>
-  <meta name="description" content="Test your gaming reaction speed in milliseconds (ms). Free mobile and PC reflex test.">
+  <title>Reaction Time Test - Esports Reflex Benchmark</title>
+  <meta name="description" content="Test your gaming reaction speed in milliseconds (ms). Get your esports rank and challenge friends.">
   <style>
-    body { font-family: Arial, sans-serif; background: #111; color: #fff; text-align: center; margin: 0; padding: 20px; user-select: none; }
-    .nav { margin-bottom: 15px; }
-    .nav a { color: #00e676; text-decoration: none; font-weight: bold; font-size: 14px; }
-    #pad { max-width: 500px; height: 300px; margin: 20px auto; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; padding: 20px; box-sizing: border-box; transition: background 0.1s; }
-    .idle { background: #1e88e5; }
-    .wait { background: #e53935; }
-    .go { background: #00e676; color: #000; }
-    h1 { font-size: 26px; margin: 0 0 10px; }
-    p { font-size: 16px; margin: 5px 0; }
-    #best { margin-top: 15px; font-size: 18px; color: #00e676; font-weight: bold; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a1f2c 0%, #0b0d12 100%);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      padding: 20px;
+      user-select: none;
+    }
+    .nav { margin-bottom: 18px; }
+    .nav a {
+      color: #00e676;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      background: rgba(0, 230, 118, 0.1);
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 230, 118, 0.3);
+    }
+    #pad {
+      max-width: 520px;
+      height: 310px;
+      margin: 15px auto;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      padding: 25px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+      transition: transform 0.08s, background 0.12s;
+    }
+    #pad:active { transform: scale(0.98); }
+    .idle { background: linear-gradient(135deg, #2979ff, #1565c0); }
+    .wait { background: linear-gradient(135deg, #ff1744, #b71c1c); }
+    .go { background: linear-gradient(135deg, #00e676, #00c853); color: #000; }
+    #rank-badge {
+      display: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.35);
+      color: #ffd740;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 34px; margin-bottom: 10px; font-weight: 800; }
+    p { font-size: 16px; opacity: 0.92; max-width: 380px; line-height: 1.4; }
+    .stats {
+      max-width: 520px;
+      margin: 18px auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+    .stat-label { font-size: 11px; color: #9ea7b8; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-val { font-size: 20px; font-weight: 800; color: #00e676; margin-top: 4px; }
+    #share-btn {
+      display: none;
+      margin: 15px auto;
+      background: #00e676;
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #share-msg { font-size: 13px; color: #00e676; height: 18px; margin-top: 6px; }
   </style>
 </head>
 <body>
   <div class="nav">
-    <a href="index.html">← Back to Gamertag Generator</a>
+    <a href="index.html">← Gamertag Generator</a>
   </div>
 
   <div id="pad" class="idle" onclick="handleTap()">
-    <h1 id="title">Reaction Time Test</h1>
-    <p id="sub">Tap anywhere in this box to start. When it turns GREEN, tap as fast as you can!</p>
+    <div id="rank-badge">RANK: --</div>
+    <h1 id="title">Reaction Speed Test</h1>
+    <p id="sub">Tap anywhere in this box to start. When it flashes GREEN, tap as fast as you can!</p>
   </div>
 
-  <div id="best">Best Score: -- ms</div>
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Best</div>
+      <div class="stat-val" id="best">-- ms</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Average (5)</div>
+      <div class="stat-val" id="avg">-- ms</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Attempts</div>
+      <div class="stat-val" id="tries">0</div>
+    </div>
+  </div>
 
-  <!-- PASTE YOUR ADSTERRA SCRIPT HERE -->
+  <button id="share-btn" onclick="copyChallenge()">📋 Copy Score & Challenge Friends</button>
+  <div id="share-msg"></div>
 <script data-cfasync="false" src="https://bauval.org/14/6f53263fd4ad1ea90d478fa2314c900a"></script>
+  <!-- PASTE YOUR ADSTERRA SCRIPT HERE -->
+
+  <script>
+    let state = "idle";
+    let startTime = 0;
+    let timer = null;
+    let bestScore = Infinity;
+    let lastScore = 0;
+    let lastRank = "";
+    let scores = [];
+
+    const pad = document.getElementById("pad");
+    const title = document.getElementById("title");
+    const sub = document.getElementById("sub");
+    const badge = document.getElementById("rank-badge");
+    const bestEl = document.getElementById("best");
+    const avgEl = document.getElementById("avg");
+    const triesEl = document.getElementById("tries");
+    const shareBtn = document.getElementById("share-btn");
+    const shareMsg = document.getElementById("share-msg");
+
+    function playBeep(freq, duration) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, duration);
+      } catch (e) {}
+    }
+
+    function getRank(ms) {
+      if (ms < 160) return "⚡ GODLIKE REFLEXES";
+      if (ms < 200) return "🏆 PRO GAMER";
+      if (ms < 250) return "💎 DIAMOND TIER";
+      if (ms < 320) return "🥇 GOLD TIER";
+      return "🎮 BRONZE TIER";
+    }
+
+    function handleTap() {
+      if (state === "idle" || state === "result") {
+        state = "wait";
+        pad.className = "wait";
+        badge.style.display = "none";
+        title.innerText = "Wait for Green...";
+        sub.innerText = "Steady... don't tap early!";
+        const delay = Math.floor(Math.random() * 3000) + 1500;
+        timer = setTimeout(() => {
+          state = "go";
+          pad.className = "go";
+          title.innerText = "TAP NOW!";
+          sub.innerText = "";
+          startTime = Date.now();
+          playBeep(880, 70);
+        }, delay);
+      } else if (state === "wait") {
+        clearTimeout(timer);
+        state = "result";
+        pad.className = "idle";
+        badge.style.display = "none";
+        title.innerText = "Too Soon!";
+        sub.innerText = "False start! Tap to try again.";
+        playBeep(220, 120);
+      } else if (state === "go") {
+        const score = Date.now() - startTime;
+        state = "result";
+        pad.className = "idle";
+        lastScore = score;
+        lastRank = getRank(score);
+        badge.innerText = lastRank;
+        badge.style.display = "inline-block";
+        title.innerText = score + " ms";
+        sub.innerText = "Tap box to play again!";
+        playBeep(600, 60);
+
+        scores.push(score);
+        if (scores.length > 5) scores.shift();
+        const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+
+        if (score < bestScore) {
+          bestScore = score;
+          bestEl.innerText = bestScore + " ms";
+        }
+        avgEl.innerText = avg + " ms";
+        triesEl.innerText = parseInt(triesEl.innerText) + 1;
+        shareBtn.style.display = "inline-block";
+      }
+    }
+
+    function copyChallenge() {
+      const text = `I just hit ${lastScore} ms (${lastRank}) on the Reaction Speed Test! Beat my score: https://github.io`;
+      navigator.clipboard.writeText(text).then(() => {
+        shareMsg.innerText = "Copied! Paste it in your group chat or comments.";
+        setTimeout(() => { shareMsg.innerText = ""; }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
+
   <script>
     let state = "idle";
     let startTime = 0;
