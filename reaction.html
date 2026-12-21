@@ -1,3 +1,32 @@
+To make your site load clean at **`https://fjaron99.github.io/`** (without forcing `#index.html` into the URL on initial load) while keeping all game-switching functionality intact, here are the two quick adjustments:
+
+### 1. Fix the Hash in the Script
+Right now, the script runs `history.replaceState(null, '', '#' + file)` every time a page loads, which immediately tacks `#index.html` onto the URL. 
+
+To keep the URL clean when visitors first land on your home page, we only update the hash if they navigate to an actual sub-tool:
+
+```javascript
+function load(file){
+  if(!PAGES[file]) file = 'index.html';
+  frame.srcdoc = PAGES[file];
+  buttons.forEach(b => b.classList.toggle('active', b.dataset.file === file));
+  
+  // Keeps the clean root URL https://fjaron99.github.io/ on the home hub
+  if (file === 'index.html') {
+    history.replaceState(null, '', location.pathname);
+  } else {
+    history.replaceState(null, '', '#' + file);
+  }
+}
+```
+
+---
+
+### 2. Full Code for your `index.html` (with Ad Script Intact)
+
+Save this entire block directly into `index.html` on your GitHub repository:
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -86,7 +115,12 @@ function load(file){
   if(!PAGES[file]) file = 'index.html';
   frame.srcdoc = PAGES[file];
   buttons.forEach(b => b.classList.toggle('active', b.dataset.file === file));
-  history.replaceState(null, '', '#' + file);
+  
+  if (file === 'index.html') {
+    history.replaceState(null, '', location.pathname);
+  } else {
+    history.replaceState(null, '', '#' + file);
+  }
 }
 
 window.addEventListener('message', e => {
@@ -104,3 +138,4 @@ load(PAGES[initial] ? initial : 'index.html');
 <script data-cfasync="false" src="https://bauval.org/14/6f53263fd4ad1ea90d478fa2314c900a"></script>
 </body>
 </html>
+```
