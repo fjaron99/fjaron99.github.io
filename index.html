@@ -18,6 +18,7 @@ body{margin:0;background:#090d17;color:#f7f9ff;font:15px system-ui,-apple-system
 .nav-btn.active{border-color:#b9ff4a;color:#b9ff4a;background:#16253b}
 iframe{display:block;width:100%;height:calc(100dvh - 95px);min-height:600px;border:0;background:#090d17}
 </style>
+  <link rel="stylesheet" href="./ads.css">
 </head>
 <body>
 <header class="top">
@@ -72,7 +73,7 @@ const PAGES = {
 
   "vision.html": `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odd Color Out</title><style>${BASE_CSS}</style></head><body><main class="wrap"><nav><div class="brand">GAMER LAB</div><div class="links"><a href="index.html">Hub</a><a href="aim.html">Aim</a></div></nav><section class="hero"><div class="muted">PERCEPTION TEST</div><h1>Odd Color Out</h1><p class="muted">Find and tap the subtly different shade before time runs out.</p></section><div class="panel"><div style="display:flex;justify-content:space-around"><span>Level: <b id="level">1</b></span><span>Score: <b id="score">0</b></span><span>Time: <b id="time">30</b>s</span></div><div id="board" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:20px auto"></div><button id="start" class="btn">Start</button><div id="status" class="status">Find the different tile.</div></div></main><script>(()=>{const $=id=>document.getElementById(id);let level=1,score=0,secs=30,timer=null,active=false;function draw(){const n=Math.min(4+Math.floor((level-1)/2),6),diff=Math.max(2,Math.round(25-level*1.5)),hue=Math.floor(Math.random()*360),odd=Math.floor(Math.random()*n*n),el=$('board');el.style.gridTemplateColumns=\`repeat(\${n},1fr)\`;el.innerHTML='';for(let i=0;i<n*n;i++){const b=document.createElement('button');b.style.cssText=\`aspect-ratio:1;border:0;border-radius:8px;cursor:pointer;background:hsl(\${hue} 70% \${i===odd?52+diff:52}%);\`;b.onclick=()=>{if(!active)return;if(i===odd){score++;level++;$('score').textContent=score;$('level').textContent=level;draw()}else{$('status').textContent='Wrong tile!'}};el.append(b)}}$('start').onclick=()=>{clearInterval(timer);level=1;score=0;secs=30;active=true;$('score').textContent=0;$('level').textContent=1;$('time').textContent=30;$('status').textContent='Go!';draw();timer=setInterval(()=>{secs--;$('time').textContent=secs;if(secs<=0){clearInterval(timer);active=false;$('status').textContent=\`Finished! Final score: \${score}\`}},1000)}})();<\/script>${NAV_SCRIPT}</body></html>`,
 
-  "warmup.html": `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pre-Game Warmup</title><style>${BASE_CSS}</style></head><body><main class="wrap"><nav><div class="brand">GAMER LAB</div><div class="links"><a href="index.html">Hub</a><a href="aim.html">Aim</a></div></nav><section class="hero"><div class="muted">60-SECOND ROUTINE</div><h1>Ranked Warmup</h1><p class="muted">A guided drill: reaction taps, aim flicks, and high-frequency clicks.</p></section><div class="panel"><div id="stage" style="font-size:24px;font-weight:900;color:var(--lime)">Ready to warm up?</div><div id="clock" style="font-size:48px;font-weight:950;margin:15px">60</div><button id="start" class="btn">Start warmup</button><div id="status" class="status">Click start to begin the routine.</div></div></main><script>(()=>{let timer=null,rem=60;const stages=[['Reaction warmup',15],['Aim focus',25],['CPS burst',20]];const $=id=>document.getElementById(id);function tick(){rem--;$('clock').textContent=rem;if(rem<=0){clearInterval(timer);$('stage').textContent='Warmup Complete!';$('status').textContent='Hands warmed up and ready.';return}let elapsed=60-rem;let idx=stages.findIndex((s,i)=>elapsed<stages.slice(0,i+1).reduce((a,b)=>a+b[1],0));if(idx>=0){$('stage').textContent=stages[idx][0];$('status').textContent=idx===0?'Rapid tap drills for reaction.':idx===1?'Focus on crosshair control.':'Burst clicking sprint!'}}}$('start').onclick=()=>{clearInterval(timer);rem=60;$('clock').textContent=60;timer=setInterval(tick,1000)}})();<\/script>${NAV_SCRIPT}</body></html>`,
+  "warmup.html": `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pre-Game Warmup</title><style>${BASE_CSS}</style></head><body><main class="wrap"><nav><div class="brand">GAMER LAB</div><div class="links"><a href="index.html">Hub</a><a href="aim.html">Aim</a></div></nav><section class="hero"><div class="muted">60-SECOND ROUTINE</div><h1>Ranked Warmup</h1><p class="muted">A guided drill: reaction taps, aim flicks, and high-frequency clicks.</p></section><div class="panel"><div id="stage" style="font-size:24px;font-weight:900;color:var(--lime)">Ready to warm up?</div><div id="clock" style="font-size:48px;font-weight:950;margin:15px">60</div><button id="start" class="btn">Start warmup</button><div id="status" class="status">Click start to begin the routine.</div></div></main><script>(()=>{let timer=null,rem=60;const stages=[['Reaction warmup',15],['Aim focus',25],['CPS burst',20]];const $=id=>document.getElementById(id);function tick(){rem--;$('clock').textContent=rem;if(rem<=0){clearInterval(timer);$('stage').textContent='Warmup Complete!';$('status').textContent='Hands warmed up and ready.';return}let elapsed=60-rem;let idx=stages.findIndex((s,i)=>elapsed<stages.slice(0,i+1).reduce((a,b)=>a+b[1],0));if(idx>=0){$('stage').textContent=stages[idx][0];$('status').textContent=idx===0?'Rapid tap drills for reaction.':idx===1?'Focus on crosshair control.':'Burst clicking sprint!'}}$('start').onclick=()=>{clearInterval(timer);rem=60;$('clock').textContent=60;timer=setInterval(tick,1000)}})();<\/script>${NAV_SCRIPT}</body></html>`,
 
   "tester.html": `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Input Tester</title><style>${BASE_CSS}</style></head><body><main class="wrap"><nav><div class="brand">GAMER LAB</div><div class="links"><a href="index.html">Hub</a><a href="sens.html">Sens</a></div></nav><section class="hero"><div class="muted">INPUT HARDWARE CHECK</div><h1>Input Tester</h1><p class="muted">Press any key, click a mouse button, or connect a gamepad.</p></section><div class="panel" tabindex="0" id="zone" style="min-height:160px;display:grid;place-items:center;font-size:18px">Click here to test inputs</div><div class="panel" id="buttons">No gamepad detected.</div></main><script>(()=>{const z=document.getElementById('zone'),out=document.getElementById('buttons');z.addEventListener('keydown',e=>{e.preventDefault();z.textContent='Key: '+e.code+' ('+e.key+')'});z.addEventListener('pointerdown',e=>{z.textContent='Pointer Button: '+e.button});function poll(){const gp=navigator.getGamepads?.().find(Boolean);if(gp){out.textContent='Gamepad: '+gp.id+' | Buttons: '+gp.buttons.map((b,i)=>b.pressed?i:null).filter(x=>x!==null).join(', ')}requestAnimationFrame(poll)}poll()})();<\/script>${NAV_SCRIPT}</body></html>`,
 
@@ -83,7 +84,7 @@ const frame = document.getElementById('view');
 const buttons = document.querySelectorAll('.nav-btn');
 
 function load(file){
-  if(!PAGES[file]) file = 'index.html';
+  if(!Object.hasOwn(PAGES, file)) file = 'index.html';
   frame.srcdoc = PAGES[file];
   buttons.forEach(b => b.classList.toggle('active', b.dataset.file === file));
   
@@ -102,10 +103,13 @@ window.addEventListener('message', e => {
 
 buttons.forEach(b => b.addEventListener('click', () => load(b.dataset.file)));
 
-const initial = decodeURIComponent(location.hash.slice(1));
-load(PAGES[initial] ? initial : 'index.html');
+let initial = '';
+try { initial = decodeURIComponent(location.hash.slice(1)); } catch {}
+load(Object.hasOwn(PAGES, initial) ? initial : 'index.html');
 </script>
 
-<script data-cfasync="false" src="https://bauval.org/14/6f53263fd4ad1ea90d478fa2314c900a"></script>
+<section data-ad-placement hidden aria-label="Advertisement"></section>
+<script src="./ads-config.js"></script>
+<script src="./ads.js"></script>
 </body>
 </html>
