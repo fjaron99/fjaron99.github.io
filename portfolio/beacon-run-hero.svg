@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Beacon Run — route illustration</title>
+  <desc id="desc">A glowing teal beacon overlooks three winding route lights beneath a night sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#152b3c"/>
+      <stop offset=".55" stop-color="#14232f"/>
+      <stop offset="1" stop-color="#10151e"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#67e2cf" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#67e2cf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#35556a"/>
+      <stop offset="1" stop-color="#67e2cf"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="1200" height="520" rx="28" fill="url(#sky)"/>
+  <circle cx="850" cy="185" r="190" fill="url(#glow)"/>
+  <g fill="#e8f5ff" opacity=".72">
+    <circle cx="114" cy="95" r="2"/><circle cx="251" cy="172" r="2"/><circle cx="423" cy="86" r="1.8"/>
+    <circle cx="553" cy="143" r="1.5"/><circle cx="1063" cy="91" r="2"/><circle cx="1007" cy="246" r="1.5"/>
+    <circle cx="687" cy="66" r="1.6"/><circle cx="181" cy="262" r="1.5"/><circle cx="1114" cy="331" r="1.7"/>
+  </g>
+  <path d="M0 360 C160 300 260 327 392 365 C545 410 680 333 793 342 C927 353 1033 307 1200 355 V520 H0Z" fill="#142531"/>
+  <path d="M0 413 C177 361 275 378 424 419 C573 460 725 384 861 395 C1001 407 1094 367 1200 395 V520 H0Z" fill="#101b27"/>
+  <path d="M123 520 C245 478 279 444 398 452 C510 459 575 421 655 367 C730 317 766 274 817 234" fill="none" stroke="#263f50" stroke-width="26" stroke-linecap="round"/>
+  <path d="M123 520 C245 478 279 444 398 452 C510 459 575 421 655 367 C730 317 766 274 817 234" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <path d="M542 520 C590 474 615 441 633 404 C661 350 705 319 754 298 C799 279 820 257 831 234" fill="none" stroke="#314c5d" stroke-width="24" stroke-linecap="round"/>
+  <path d="M542 520 C590 474 615 441 633 404 C661 350 705 319 754 298 C799 279 820 257 831 234" fill="none" stroke="#8eb9c8" stroke-width="4" stroke-linecap="round" opacity=".78"/>
+  <path d="M1000 520 C948 480 934 442 922 403 C904 345 875 306 853 271 C840 251 834 241 831 234" fill="none" stroke="#314c5d" stroke-width="24" stroke-linecap="round"/>
+  <path d="M1000 520 C948 480 934 442 922 403 C904 345 875 306 853 271 C840 251 834 241 831 234" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  <g fill="#67e2cf">
+    <circle cx="208" cy="490" r="8"/><circle cx="397" cy="452" r="8"/><circle cx="581" cy="413" r="8"/><circle cx="817" cy="234" r="9"/>
+  </g>
+  <g fill="#ffd166"><circle cx="971" cy="493" r="7"/><circle cx="923" cy="403" r="7"/></g>
+  <circle cx="831" cy="218" r="42" fill="#67e2cf" opacity=".24" filter="url(#soft)"/>
+  <path d="M805 228 L815 185 L831 170 L847 185 L857 228Z" fill="#d9f6ef"/>
+  <path d="M815 198 H847 L853 228 H809Z" fill="#67e2cf"/>
+  <path d="M817 186 H845 L831 174Z" fill="#eff5fc"/>
+  <path d="M793 177 L756 156 M869 177 L906 156" stroke="#67e2cf" stroke-width="4" stroke-linecap="round" opacity=".68"/>
+  <ellipse cx="831" cy="232" rx="125" ry="54" fill="url(#glow)" opacity=".68"/>
+</svg>
