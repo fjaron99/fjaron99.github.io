@@ -1,0 +1,16 @@
+{
+  "id": "./beacon-run-practice-game.html",
+  "name": "Beacon Run — Playtest Practice",
+  "short_name": "Beacon Run",
+  "description": "A free, offline-friendly route game for practicing clear game feedback.",
+  "start_url": "./beacon-run-practice-game.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090f19",
+  "theme_color": "#090f19",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "./beacon-run-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./beacon-run-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
